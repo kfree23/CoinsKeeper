@@ -1,0 +1,135 @@
+.main-content {
+    flex: 1;
+    padding: 30px 15px;
+}
+
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.main-header p {
+    color: #65758B;
+    margin-top: 4px;
+}
+
+.header-button {
+    color: white;
+    font-size: 1rem;
+    font-weight: 400;
+    background-color: #5049E5;
+    width: 138px;
+    height: 44px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: 0.3s ease-in-out;
+}
+
+.main-header button:hover {
+    opacity: 0.8;
+}
+
+.overview-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.overview-single-box {
+    background-color: white;
+    margin: 32px 0;
+    border-radius: 20px;
+    box-shadow: 5px 5px 5px -8px rgba(0, 0, 0, 0.5);  /* PLAY W THIS */
+    transition: 0.3s ease-in-out;
+}
+
+.overview-single-box:hover {
+    box-shadow: 8px 8px 8px -10px rgba(0, 0, 0, 0.5);
+}
+
+.box-heading {
+    display: flex;
+    justify-content: space-between;
+    margin: 24px;
+}
+
+.overview-logo-styles {
+    display: inline-flex;
+    background-color: #EAEAFB;
+    color: #5049E5;
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 25px;
+    justify-content: center;
+    align-items: center;
+}
+
+.trend-icon-styles {
+    margin-right: 5px;
+}
+
+.trend-styles {
+    display: inline-flex;
+    background-color: #E2F6F0;
+    color: #009966;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 6px;
+}
+
+.text-container {
+    margin: 24px;
+}
+
+.data-text {
+    color: #65758B;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.main-middle {
+    display: grid;
+    grid-template-areas: "chart activity";
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.chart {
+    grid-area: chart;
+    box-shadow: 5px 5px 5px -8px rgba(0, 0, 0, 0.5);
+}
+
+.activity {
+    grid-area: activity;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 5px 5px 5px -8px rgba(0, 0, 0, 0.5);
+}
+
+
+
+/* Media Queries */
+
+@media screen and (max-width: 480px){
+    .main-content {
+        padding-top: 80px;
+    }
+
+    .overview-boxes {
+        grid-template-columns: 1fr;
+        gap: 2.5px;
+    }
+
+    .overview-single-box {
+        margin: 15px 0;
+    }
+}

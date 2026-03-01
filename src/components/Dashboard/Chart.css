@@ -1,0 +1,13 @@
+.area-chart {
+    background-color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 20px;
+}
+
+.area-chart h3 {
+    align-items: flex-start;
+    margin-bottom: 45px;
+}
