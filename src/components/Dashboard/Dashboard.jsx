@@ -1,3 +1,4 @@
+import React from "react";
 import sampleData from "../../data/sampleData";
 import { transactionData } from "../../data/transactionData";
 import Chart from "./Chart"
@@ -27,15 +28,23 @@ export default function Dashboard() {
         )
     })
 
-    const transactions = transactionData.map(transaction => {
+    const transactions = transactionData.map((transaction, index) => {
+        console.log(index)
         return (
-            <div key={transaction.id} className="transaction-styles">
-                <p className="transaction-name">{transaction.name}</p>
-                <p>{transaction.category}</p>
-                <p>{transaction.amount}</p>
-                <p>{transaction.date}</p>
-                <p>{transaction.emoji}</p>
-            </div>
+            <React.Fragment key={transaction.id}>
+                <div className="transaction-styles">
+                    <p className="emoji">{transaction.emoji}</p>
+                    <div className="transaction-container">
+                        <p className="transaction-name">{transaction.name}</p>
+                        <p className="transaction-category">{transaction.category}</p>
+                    </div>
+                    <div className="transaction-amount-date">
+                        <p className="transaction-amount">{transaction.amount}</p>
+                        <p className="transaction-date">{transaction.date}</p>
+                    </div>
+                </div>
+                {index < transactionData.length - 1 && <hr />}
+            </React.Fragment>
         )
     })
 
@@ -56,7 +65,11 @@ export default function Dashboard() {
             <div className="main-middle">
                 <Chart />
                 <div className="activity">
-                    <h3>Recent Activity</h3>
+                    <div className="activity-header">
+                        <h3>Recent Activity</h3>
+                        <p>View all</p>
+                    </div>
+                    <hr></hr>
                     {transactions}
                 </div>
             </div>
