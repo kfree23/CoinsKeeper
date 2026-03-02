@@ -115,6 +115,14 @@
     box-shadow: 5px 5px 5px -8px rgba(0, 0, 0, 0.5);
 }
 
+.activity h3 {
+    margin: 20px;
+}
+
+.transaction-styles {
+    display: flex;
+    flex-direction: row;
+}
 
 
 /* Media Queries */

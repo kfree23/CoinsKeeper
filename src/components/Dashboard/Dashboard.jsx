@@ -1,4 +1,5 @@
 import sampleData from "../../data/sampleData";
+import { transactionData } from "../../data/transactionData";
 import Chart from "./Chart"
 import "./Dashboard.css"
 import { IoIosAddCircleOutline } from "react-icons/io";
@@ -26,6 +27,18 @@ export default function Dashboard() {
         )
     })
 
+    const transactions = transactionData.map(transaction => {
+        return (
+            <div key={transaction.id} className="transaction-styles">
+                <p className="transaction-name">{transaction.name}</p>
+                <p>{transaction.category}</p>
+                <p>{transaction.amount}</p>
+                <p>{transaction.date}</p>
+                <p>{transaction.emoji}</p>
+            </div>
+        )
+    })
+
     return (
         <main className="main-content">
             <div className="main-header">
@@ -44,6 +57,7 @@ export default function Dashboard() {
                 <Chart />
                 <div className="activity">
                     <h3>Recent Activity</h3>
+                    {transactions}
                 </div>
             </div>
         </main>
