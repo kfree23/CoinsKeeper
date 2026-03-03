@@ -1,7 +1,7 @@
 .sidebar {
     background-color: #ffffff;
     width: 220px;
-    height: 100vh;
+    min-height: 100vh;
     box-shadow: 5px 0 5px -8px rgba(0, 0, 0, 0.5);
 }
 
