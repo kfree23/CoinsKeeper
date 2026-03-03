@@ -5,6 +5,7 @@ import { IoIosAddCircleOutline } from "react-icons/io";
 import { LiaMoneyBillSolid } from "react-icons/lia";
 import { FaChartPie } from "react-icons/fa";
 import { LuTarget } from "react-icons/lu";
+import { Link } from "react-router-dom"
 
 export default function Sidebar() {
     return (
@@ -16,8 +17,8 @@ export default function Sidebar() {
 
             <nav className="sidebar-nav">
                 <ul>
-                    <li className="navigation"><MdOutlineDashboard /><a href="#dashboard">Dashboard</a></li>
-                    <li className="navigation"><IoIosAddCircleOutline /><a href="#add-entry">Add Entry</a></li>
+                    <li className="navigation"><MdOutlineDashboard /><Link to="/">Dashboard</Link></li>
+                    <li className="navigation"><IoIosAddCircleOutline /><Link to="/AddEntry">Add Entry</Link></li>
                     <li className="navigation"><LiaMoneyBillSolid /><a href="#bills">Monthly Bills</a></li>
                     <li className="navigation"><FaChartPie /><a href="#budget">Budget</a></li>
                     <li className="navigation"><LuTarget /><a href="#goals">Goals</a></li>

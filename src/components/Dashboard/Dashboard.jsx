@@ -29,7 +29,6 @@ export default function Dashboard() {
     })
 
     const transactions = transactionData.map((transaction, index) => {
-        console.log(index)
         return (
             <React.Fragment key={transaction.id}>
                 <div className="transaction-styles">
