@@ -13,7 +13,7 @@ export default function App() {
           <Sidebar />
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/add-entry" element={<AddEntry />} />
+            <Route path="/AddEntry" element={<AddEntry />} />
           </Routes>
         </div>
         <MobileNav />

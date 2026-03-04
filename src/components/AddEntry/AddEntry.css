@@ -1,0 +1,17 @@
+.add-entry-main {
+    display: grid;
+    grid-template-areas: "form tip entry";
+    grid-template-columns: 2fr 1fr 1fr;
+}
+
+.new-entry-header {
+    background-color: #F6F6FF;
+    padding: 24px;
+    margin: 32px;
+}
+
+.new-entry-header p {
+    margin-top: 6px;
+    color: #65758B;
+    font-size: 0.8rem;
+}
