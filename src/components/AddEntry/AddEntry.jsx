@@ -11,51 +11,78 @@ export default function AddEntry() {
             </div>
 
             <div className='add-entry-main'>
-                <div className='new-entry form'>
+                <div className='new-entry-card'>
                     <div className='new-entry-header'>
                         <h4>New Entry</h4>
                         <p>Enter the details of your transaction below.</p>
                     </div>
 
-                    <form className='form container'>
+                    <form className='entry-form'>
                         <div className='form-buttons'>
                             <button>Expense</button>
                             <button>Income</button>
                         </div>
 
-                        <div className='form-amount-category'>
-                            <label htmlFor='amount'>Amount</label>
-                            <input type='text' id='amount' name='amount' />
+                        <div className='form-group-container'>
+                            <div className='form-group'>
+                                <div className='form-field'>
+                                    <label htmlFor='amount'>Amount</label>
+                                    <input type='number' id='amount' name='amount' placeholder='$0.00'/>
+                                </div>
 
-                            <label htmlFor='category'>Category</label>
-                            <select>
-                                <option>Food and Dining</option>
-                                <option>Transportation</option>
-                                <option>Housing</option>
-                                <option>Entertainment</option>
-                                <option>Shopping</option>
-                                <option>Utilities</option>
-                                <option>Income / Salary</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
+                                <div className='form-field'>
+                                    <label htmlFor='category'>Category</label>
+                                    <select id='category' name='category'>
+                                        <option value="" disable selected>Select Category</option>
+                                        <option value='food'>Food and Dining</option>
+                                        <option value='transportation'>Transportation</option>
+                                        <option value='housing'>Housing</option>
+                                        <option value='entertainment'>Entertainment</option>
+                                        <option value='shopping'>Shopping</option>
+                                        <option value='utilities'>Utilities</option>
+                                        <option value='income'>Income / Salary</option>
+                                        <option value='other'>Other</option>
+                                    </select>
+                                </div>
 
-                        <div className='form-description'>
-                            <label htmlFor='description'>Description</label>
-                            <input type='text' id='description' name='description' />
-                        </div>
+                            </div>
 
-                        <div className='form-date-payment'>
-                            <label htmlFor='date'>Date</label>
-                            <input type='date' id='date' name='date' />
 
-                            <label htmlFor='payment-method'>Payment Method</label>
-                            <select>
-                                <option>Debit Card</option>
-                                <option>Credit Card</option>
-                                <option>Cash</option>
-                                <option>Bank Transfer</option>
-                            </select>
+                            <div className='form-group'>
+                                <div className='form-field'>
+                                    <label htmlFor='description'>Description</label>
+                                    <input 
+                                    type='text'
+                                    id='description' 
+                                    name='description'
+                                    className='description-input'
+                                    placeholder='e.g. Weekly Groceries, Monthly Rent...'
+                                    />
+                                </div>
+                            </div>
+
+
+
+                            <div className='form-group'>
+                                <div className='form-field'>
+                                    <label htmlFor='date'>Date</label>
+                                    <input type='date' id='date' name='date'
+                                    defaultValue={new Date().toISOString().split("T")[0]}/>
+                                </div>
+
+                                <div className='form-field'>
+                                    <label htmlFor='payment-method'>Payment Method</label>
+                                    <select id='payment' name='payment'>
+                                        <option>Debit Card</option>
+                                        <option>Credit Card</option>
+                                        <option>Cash</option>
+                                        <option>Bank Transfer</option>
+                                    </select>
+                                </div>
+                            </div>
+
+
+
                         </div>
 
                         <div className='form-submit'>

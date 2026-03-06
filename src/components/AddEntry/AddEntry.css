@@ -4,10 +4,15 @@
     grid-template-columns: 2fr 1fr;
 }
 
-.form {
+.new-entry-card {
     grid-area: form;
     background-color: white;
     margin: 32px;
+    border-radius: 20px;
+}
+
+.entry-form {
+    padding: 24px;
 }
 
 .new-entry-header {
@@ -19,5 +24,70 @@
     margin-top: 6px;
     color: #65758B;
     font-size: 0.8rem;
+}
+
+
+.form-buttons {
+    text-align: center;
+}
+
+.form-group-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: row;  
+    gap: 24px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;  
+    gap: 6px;
+    margin: 24px;
+    font-weight: 500;
+}
+
+
+.form-field input,
+.form-field select {
+    border: 1.5px solid #E2E8F0;    
+    border-radius: 20px;             
+    padding: 10px 16px;     
+    font-size: 0.9rem;
+    outline: none;                  
+    width: 285px;          
+    color: #1E293B;
+    transition: border 0.2s ease-in-out;
+}
+
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #5049E5;           
+    background-color: white;
+}
+
+
+.form-field .description-input {
+    width: 595px;
+}
+
+.form-field select {
+    appearance: none;
+    background-color: white;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 10px 40px 10px 16px;
+     font-size: 0.9rem;
+    color: #1E293B;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2365758B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
 }
 
