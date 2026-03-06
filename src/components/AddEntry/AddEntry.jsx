@@ -1,6 +1,9 @@
 import './AddEntry.css';
 
 export default function AddEntry() {
+
+
+    
     return (
         <main className='main-content'>
             <div className="main-header">
@@ -27,13 +30,14 @@ export default function AddEntry() {
                             <div className='form-group'>
                                 <div className='form-field'>
                                     <label htmlFor='amount'>Amount</label>
-                                    <input type='number' id='amount' name='amount' placeholder='$0.00'/>
+                                    <input type='number' id='amount' name='amount' placeholder='$0.00' />
                                 </div>
 
                                 <div className='form-field'>
                                     <label htmlFor='category'>Category</label>
-                                    <select id='category' name='category'>
-                                        <option value="" disable selected>Select Category</option>
+                                    <select id='category' name='category'
+                                        defaultValue="">
+                                        <option value="" disabled >Select Category</option>
                                         <option value='food'>Food and Dining</option>
                                         <option value='transportation'>Transportation</option>
                                         <option value='housing'>Housing</option>
@@ -51,12 +55,12 @@ export default function AddEntry() {
                             <div className='form-group'>
                                 <div className='form-field'>
                                     <label htmlFor='description'>Description</label>
-                                    <input 
-                                    type='text'
-                                    id='description' 
-                                    name='description'
-                                    className='description-input'
-                                    placeholder='e.g. Weekly Groceries, Monthly Rent...'
+                                    <input
+                                        type='text'
+                                        id='description'
+                                        name='description'
+                                        className='description-input'
+                                        placeholder='e.g. Weekly Groceries, Monthly Rent...'
                                     />
                                 </div>
                             </div>
@@ -67,12 +71,13 @@ export default function AddEntry() {
                                 <div className='form-field'>
                                     <label htmlFor='date'>Date</label>
                                     <input type='date' id='date' name='date'
-                                    defaultValue={new Date().toISOString().split("T")[0]}/>
+                                        defaultValue={new Date().toISOString().split("T")[0]} />
                                 </div>
 
                                 <div className='form-field'>
                                     <label htmlFor='payment-method'>Payment Method</label>
-                                    <select id='payment' name='payment'>
+                                    <select id='payment' name='payment'
+                                        defaultValue="">
                                         <option>Debit Card</option>
                                         <option>Credit Card</option>
                                         <option>Cash</option>
@@ -81,13 +86,13 @@ export default function AddEntry() {
                                 </div>
                             </div>
 
-
+                            <div className='form-submit'>
+                                <button>Save Transaction</button>
+                            </div>
 
                         </div>
 
-                        <div className='form-submit'>
-                            <button>Save Transaction</button>
-                        </div>
+
                     </form>
                 </div>
 

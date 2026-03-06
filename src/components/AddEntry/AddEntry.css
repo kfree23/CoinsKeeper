@@ -91,3 +91,12 @@
     background-position: right 16px center;
 }
 
+.form-submit button {
+    background-color: #5049E5;
+    align-items: center;
+    padding: 16px 8px;
+    border-radius: 20px;
+    width: 595px;
+    margin-top: 24px;
+}
+
