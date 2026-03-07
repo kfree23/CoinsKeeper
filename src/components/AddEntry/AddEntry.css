@@ -12,7 +12,7 @@
 }
 
 .entry-form {
-    padding: 24px;
+    padding: 0;
 }
 
 .new-entry-header {
@@ -28,27 +28,32 @@
 
 
 .form-buttons {
+    display: flex;
+    flex-direction: row;
+    margin: 24px;
+    background-color: #E1E7EF;
     text-align: center;
+    border-radius: 20px;
 }
 
 .form-group-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 24px;
 }
 
-.form-group {
-    display: flex;
-    flex-direction: row;  
-    gap: 24px;
+.full-width {
+    grid-column: 1 / -1;
 }
+
+
 
 .form-field {
     display: flex;
     flex-direction: column;  
     gap: 6px;
-    margin: 24px;
+    margin: 0;
     font-weight: 500;
 }
 
@@ -60,7 +65,7 @@
     padding: 10px 16px;     
     font-size: 0.9rem;
     outline: none;                  
-    width: 285px;          
+    width: 100%;         
     color: #1E293B;
     transition: border 0.2s ease-in-out;
 }
@@ -72,10 +77,12 @@
     background-color: white;
 }
 
-
 .form-field .description-input {
-    width: 595px;
+    width: 100%;
 }
+
+
+
 
 .form-field select {
     appearance: none;
@@ -83,7 +90,7 @@
     border: 1.5px solid #E2E8F0;
     border-radius: 20px;
     padding: 10px 40px 10px 16px;
-     font-size: 0.9rem;
+    font-size: 0.9rem;
     color: #1E293B;
     cursor: pointer;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2365758B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
@@ -96,7 +103,41 @@
     align-items: center;
     padding: 16px 8px;
     border-radius: 20px;
-    width: 595px;
+    width: 100%;
     margin-top: 24px;
+    color: white;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
 }
 
+.form-submit {
+    padding: 0 24px 24px 24px;
+}
+
+.shared-styles-btn {
+    border: none;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    margin: 5px;
+    flex: 1;
+}
+
+.active-expense {
+    background-color: white;
+    color: #E63757;   
+}
+
+.active-income {
+    background-color: white;
+    color: #009966;  
+}
+
+.inactive {
+    background-color: #F0F3F7;
+    color: #65758B;
+}
