@@ -1,0 +1,4 @@
+.add-entry-main-billing {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+}

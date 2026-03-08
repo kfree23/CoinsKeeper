@@ -2,6 +2,7 @@ import Sidebar from "./components/Sidebar/Sidebar";
 import Dashboard from "./components/Dashboard/Dashboard";
 import AddEntry from "./components/AddEntry/AddEntry";
 import MobileNav from "./components/MobileNav/MobileNav";
+import MonthlyBills from "./components/MonthlyBills/MonthlyBills"
 import './index.css';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -14,6 +15,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/AddEntry" element={<AddEntry />} />
+            <Route path="/MonthlyBills" element={<MonthlyBills />} />
           </Routes>
         </div>
         <MobileNav />
