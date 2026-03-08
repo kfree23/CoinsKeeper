@@ -6,6 +6,8 @@ export default function AddEntry() {
     const [entry, setEntry] = React.useState("expense");
 
     return (
+        
+
         <main className='main-content'>
             <div className="main-header">
                 <div className="main-header-left">
@@ -101,7 +103,11 @@ export default function AddEntry() {
                         </div>
                     </form>
                 </div>
-
+                
+                <div className='entry'>
+                    <h3>Quick Tip</h3>
+                    <p>Logging expenses as they happen helps you stay aware of your spending habits. Try to add your transactions immediately after making a purchase!</p>
+                </div>
 
 
             </div>

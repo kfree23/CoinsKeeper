@@ -1,12 +1,11 @@
 .add-entry-main {
     display: grid;
-    grid-template-areas: "form entry";
     grid-template-columns: 2fr 1fr;
     max-width: 1000px;
+    align-items: start;
 }
 
 .new-entry-card {
-    grid-area: form;
     background-color: white;
     margin: 32px 0;
     border: 1px solid #E2E8F0;
@@ -142,4 +141,12 @@
 .inactive {
     background-color: #F0F3F7;
     color: #65758B;
+}
+
+.entry {
+    background-color: #5049E5;
+    color: white;
+    margin: 32px;
+    border-radius: 20px;
+
 }
