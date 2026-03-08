@@ -31,3 +31,27 @@ body {
     color: #65758B;
     margin-top: 4px;
 }
+
+.transaction-styles {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.transaction-container {
+    flex-direction: row;
+}
+
+.transaction-name, .transaction-amount {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background-color: #F5F8FA;
+}
+

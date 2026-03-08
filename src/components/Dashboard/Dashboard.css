@@ -112,15 +112,7 @@
     color: #5049E5;
 }
 
-.transaction-styles {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
 
-.transaction-container {
-    flex-direction: row;
-}
 
 .emoji {
     background-color: #E1E7F0;
@@ -140,10 +132,6 @@
     text-align: right;
 }
 
-.transaction-name, .transaction-amount {
-    font-weight: bold;
-    font-size: 0.9rem;
-}
 
 
 .transaction-category, .transaction-date {
@@ -152,11 +140,7 @@
 }
 
 
-hr {
-    border: none;
-    height: 2px;
-    background-color: #F5F8FA;
-}
+
 /* Media Queries */
 
 @media screen and (max-width: 480px){

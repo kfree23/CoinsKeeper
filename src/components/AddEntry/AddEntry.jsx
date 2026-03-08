@@ -1,12 +1,33 @@
 import React from 'react';
 import './AddEntry.css';
+import { GiWallet } from "react-icons/gi";
+import recentEntryData from "../../data/recentEntryData"
 
 export default function AddEntry() {
 
     const [entry, setEntry] = React.useState("expense");
 
+const recentEntries = recentEntryData.map((entry, index) => {
     return (
-        
+        <React.Fragment key={entry.id}>
+            <div className='transaction-styles'>
+                <p className="transaction-name">{entry.name}</p>
+                <p className="transaction-amount"
+                    style={{color: entry.type === "income" ? "#009966" : "#E63757"}}>
+                    {entry.type === "income" ? "+" : "-"}
+                    {new Intl.NumberFormat('en-US', { 
+                        style: 'currency', 
+                        currency: 'USD'
+                    }).format(Math.abs(entry.amount))}
+                </p>
+            </div>
+            {index < recentEntryData.length - 1 && <hr />}
+        </React.Fragment>
+    )
+})
+
+    return (
+
 
         <main className='main-content'>
             <div className="main-header">
@@ -103,11 +124,24 @@ export default function AddEntry() {
                         </div>
                     </form>
                 </div>
-                
+
                 <div className='entry'>
-                    <h3>Quick Tip</h3>
-                    <p>Logging expenses as they happen helps you stay aware of your spending habits. Try to add your transactions immediately after making a purchase!</p>
+                    <div className='quick-tip'>
+                        <div className='tip-heading'>
+                            <GiWallet className='tip-logo' /><h3>Quick Tip</h3>
+                        </div>
+                        <p>Logging expenses as they happen helps you stay aware of your spending habits. Try to add your transactions immediately after making a purchase!</p>
+                    </div>
+
+
+                    <div className='recent-entries'>
+                        <h3>Recent Entries</h3>
+                        {recentEntries}
+                        <p>View Full History</p>
+                    </div>
                 </div>
+
+
 
 
             </div>
