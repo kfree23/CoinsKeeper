@@ -1,4 +1,58 @@
 .add-entry-main-billing {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: 1.5fr 2fr;
+    align-items: start;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.bills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.monthly-bills-container {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    padding: 24px;
+}
+
+.monthly-bills-logo {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: #5049E5;
+    background-color: #E1E7EF;
+    padding: 15px;
+    font-size: 24px;
+    border-radius: 20px;
+    margin-right: 16px;
+}
+
+.bill-group {
+    flex: 1;
+}
+
+.bill-cat-day {
+    display: flex;
+    align-items: center;
+}
+
+.bill-category {
+    margin: 4px 8px 0 0;
+    background-color: #E2E8F0;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+}
+
+.bill-day {
+    font-size: 0.8rem;
+    color: #65758B;
 }

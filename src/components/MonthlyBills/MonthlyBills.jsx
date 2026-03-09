@@ -1,6 +1,34 @@
 import './MonthlyBills.css'
+import recurringBills from '../../data/recurringBills.js'
 
 export default function MonthlyBills() {
+
+    const bills = recurringBills.map(bill => {
+        const Logo = bill.categoryLogo;
+        return (
+            <div key={bill.id}
+                className='monthly-bills-container'
+            >
+                
+                <div className='monthly-bills-logo'><Logo /></div>
+
+                <div className='bill-group'>
+                    <h4>{bill.name}</h4>
+                    <div className='bill-cat-day'>
+                        <p className='bill-category'>{bill.category}</p>
+                        <p className='bill-day'>{bill.billingDay}</p>
+                    </div>
+                </div>
+
+                
+                <h4 className='bill-amount'>${bill.amount}</h4>
+                
+
+
+            </div>
+        )
+    })
+
     return (
         <main className="main-content">
             <div className="main-header">
@@ -21,7 +49,7 @@ export default function MonthlyBills() {
                         <div className="form-group-container">
                             <div className="form-field">
                                 <label htmlFor="name">Name</label>
-                                <input type="text" id="name" name="name" placeholder='e.g. Netflix, Gym, Rent'/>
+                                <input type="text" id="name" name="name" placeholder='e.g. Netflix, Gym, Rent' />
                             </div>
 
                             <div className='form-field'>
@@ -33,20 +61,20 @@ export default function MonthlyBills() {
                                     <option value='utilities'>Utilities</option>
                                     <option value='housing'>Housing</option>
                                     <option value='health'>Health</option>
-                                    <option value='other'>Other</option> 
+                                    <option value='other'>Other</option>
                                 </select>
                             </div>
 
                             <div className="form-field">
                                 <label htmlFor="amount">Amount
                                 </label>
-                                <input type="number" id="amount" name="amount" placeholder='$0.00'/>
+                                <input type="number" id="amount" name="amount" placeholder='$0.00' />
                             </div>
 
                             <div className="form-field">
                                 <label htmlFor="billing-day">Billing Day
                                 </label>
-                                <input type="text" id="billing-day" name="billing-day" placeholder='1-31'/>
+                                <input type="text" id="billing-day" name="billing-day" placeholder='1-31' />
                             </div>
                         </div>
 
@@ -54,6 +82,9 @@ export default function MonthlyBills() {
                             <button>Add to List</button>
                         </div>
                     </form>
+                </div>
+                <div className='bills-grid'>
+                    {bills}
                 </div>
             </div>
         </main>
