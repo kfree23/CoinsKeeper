@@ -36,6 +36,10 @@ export default function MonthlyBills() {
                     <h1>Fixed Expenses</h1>
                     <p>Manage your rent, bills, and monthly subscriptions.</p>
                 </div>
+                <div className='monthly-total'>
+                    <p>Monthly Total</p>
+                    <h2>$1,415.98</h2>
+                </div>
             </div>
 
             <div className="add-entry-main-billing">

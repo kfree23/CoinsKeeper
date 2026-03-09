@@ -1,3 +1,18 @@
+.monthly-total {
+    background-color: #E7E8FA;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: #5049E5;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.monthly-total p {
+    color: #5049E5;
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+}
+
 .add-entry-main-billing {
     display: grid;
     grid-template-columns: 1.5fr 2fr;
