@@ -1,0 +1,49 @@
+.budget-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.budget-card {
+    background-color: white;
+}
+
+.budget-container-header {
+    grid-column: 1 / -1;
+    background-color: #EFF1FA;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px;
+    margin: 32px 0;
+    border-radius: 20px;
+}
+
+.budget-container-header-right {
+    text-align: right;
+}
+
+.budget-container-header-right p {
+    color: #65758B;
+    font-size: 0.8rem;
+}
+
+.budget-container-header-left p {
+    color: #5049E5;
+}
+
+.budget-container-header-left span {
+    font-size: 1rem;
+    color: #65758B;
+    font-weight: 300;
+}
+
+.budget-heading {
+    display: flex;
+    align-items: center;
+}
+
+.budget-logo {
+    width: 40px;
+    height: 40px;
+}
