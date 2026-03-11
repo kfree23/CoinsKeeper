@@ -21,7 +21,7 @@ export default function Sidebar() {
                     <li className="navigation"><IoIosAddCircleOutline /><Link to="/AddEntry">Add Entry</Link></li>
                     <li className="navigation"><LiaMoneyBillSolid /><Link to="/MonthlyBills">Monthly Bills</Link></li>
                     <li className="navigation"><FaChartPie /><Link to="/Budget">Budget</Link></li>
-                    <li className="navigation"><LuTarget /><a href="#goals">Goals</a></li>
+                    <li className="navigation"><LuTarget /><Link to="/Goals">Goals</Link></li>
                 </ul>
             </nav>
         </aside>
