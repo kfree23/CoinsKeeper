@@ -1,15 +1,59 @@
 import { IoIosAddCircleOutline } from "react-icons/io";
+import goalsData from "../../data/goalsData";
+import './Goals.css'
 
 export default function Goals() {
-    return (
-        <main className="main-content">
-            <div className="main-header">
-                <div className="main-header-left">
-                    <h1>Savings Goals</h1>
-                    <p>Track progress towards your dreams</p>
+
+    const goals = goalsData.map(goal => {
+
+        const Logo = goal.logo
+
+        const percentage = Math.round((goal.current / goal.target) * 100)
+        return (
+            <div key={goal.id}>
+                <div className="goal-card">
+                    <div className="card-heading">
+                        <div className="card-logo">
+                            <Logo />
+                        </div>
+                        <h3>{goal.name}</h3>
+                        <p>{goal.status}</p>
+                    </div>
+                    <div className="card-tracking">
+                        <div className="card-money-contribution">
+                            <p className="text-spacing">Contributed</p>
+                            <h3>${goal.current}</h3>
+                        </div>
+                    </div>
+                    <div className="card-progress-track">
+                        <div
+                            className="card-progress-bar"
+                            style={{
+                                width: `${(goal.current / goal.target) * 100}%`,
+                                backgroundColor: goal.current >= goal.target
+                                    ? "#E63757"
+                                    : goal.color
+                            }}
+                        >
+                        </div>
+                    </div>
+                    <p className="card-percent">{percentage}%</p>
                 </div>
-                <button className="header-button"><IoIosAddCircleOutline />Add Goal</button>
+            </div >
+        )
+})
+
+
+return (
+    <main className="main-content">
+        <div className="main-header">
+            <div className="main-header-left">
+                <h1>Savings Goals</h1>
+                <p>Track progress towards your dreams</p>
             </div>
-        </main>
-    )
+            <button className="header-button"><IoIosAddCircleOutline />Add Goal</button>
+        </div>
+        {goals}
+    </main>
+)
 }

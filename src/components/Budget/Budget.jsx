@@ -12,9 +12,9 @@ export default function Budget() {
         return (
             <div key={budgetTracker.id} >
                 <div className="budget-card">
-                    <div className="budget-card-heading">
+                    <div className="card-heading">
                         <div
-                            className="budget-logo"
+                            className="card-logo"
                             style={{ backgroundColor: budgetTracker.color }}
                         >
 
@@ -22,8 +22,8 @@ export default function Budget() {
                         </div>
                         <h3>{budgetTracker.name}</h3>
                     </div>
-                    <div className="budget-tracking">
-                        <div className="budget-spending">
+                    <div className="card-tracking">
+                        <div className="card-money-contribution">
                             <p className="text-spacing">Spent</p>
                             <h3>${budgetTracker.spent}</h3>
                         </div>
@@ -32,9 +32,9 @@ export default function Budget() {
                             <p>${budgetTracker.limit}</p>
                         </div>
                     </div>
-                    <div className="budget-progress-track">
+                    <div className="card-progress-track">
                         <div
-                            className="budget-progress-bar"
+                            className="card-progress-bar"
                             style={{
                                 width: `${(budgetTracker.spent / budgetTracker.limit) * 100}%`,
                                 backgroundColor: budgetTracker.spent >= budgetTracker.limit
@@ -44,7 +44,7 @@ export default function Budget() {
                         >
                         </div>
                     </div>
-                    <p className="budget-percent">{percentage}%</p>
+                    <p className="card-percent">{percentage}%</p>
                 </div>
             </div>
         )
@@ -71,8 +71,8 @@ export default function Budget() {
                             <h3>$700</h3>
                         </div>
                     </div>
-                    <div className="budget-progress-track">
-                        <div className="budget-progress-bar" style={{ width: `${(2500 / 3200) * 100}%` }}  >
+                    <div className="card-progress-track">
+                        <div className="card-progress-bar" style={{ width: `${(2500 / 3200) * 100}%` }}  >
                         </div>
                     </div>
                     <p className="budget-percent">78.1% used</p>
