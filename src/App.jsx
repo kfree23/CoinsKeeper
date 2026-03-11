@@ -4,7 +4,7 @@ import AddEntry from "./components/AddEntry/AddEntry";
 import MobileNav from "./components/MobileNav/MobileNav";
 import MonthlyBills from "./components/MonthlyBills/MonthlyBills"
 import Budget from "./components/Budget/Budget"
-import Goals from ".components/Goals/Goals"
+import Goals from "./components/Goals/Goals"
 import './index.css';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
