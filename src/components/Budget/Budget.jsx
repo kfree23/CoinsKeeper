@@ -7,16 +7,45 @@ export default function Budget() {
     const budgetTrackers = budgetData.map(budgetTracker => {
         const Logo = budgetTracker.logo
 
+        const percentage = Math.round((budgetTracker.spent / budgetTracker.limit) * 100)
+
         return (
             <div key={budgetTracker.id} >
-                <div className="budget-heading">
-                    <div className="budget-logo"><Logo style={{ backgroundColor: budgetTracker.color }} /></div>
-                    <h3>{budgetTracker.name}</h3>
+                <div className="budget-card">
+                    <div className="budget-card-heading">
+                        <div
+                            className="budget-logo"
+                            style={{ backgroundColor: budgetTracker.color }}
+                        >
+
+                            <Logo />
+                        </div>
+                        <h3>{budgetTracker.name}</h3>
+                    </div>
+                    <div className="budget-tracking">
+                        <div className="budget-spending">
+                            <p className="text-spacing">Spent</p>
+                            <h3>${budgetTracker.spent}</h3>
+                        </div>
+                        <div className="budget-limit">
+                            <p className="text-spacing">Limit</p>
+                            <p>${budgetTracker.limit}</p>
+                        </div>
+                    </div>
+                    <div className="budget-progress-track">
+                        <div
+                            className="budget-progress-bar"
+                            style={{
+                                width: `${(budgetTracker.spent / budgetTracker.limit) * 100}%`,
+                                backgroundColor: budgetTracker.spent >= budgetTracker.limit
+                                    ? "#E63757"
+                                    : budgetTracker.color
+                            }}
+                        >
+                        </div>
+                    </div>
+                    <p className="budget-percent">{percentage}%</p>
                 </div>
-                <p>Spent</p>
-                <h3>{budgetTracker.spent}</h3>
-                <p>Limit</p>
-                <p>{budgetTracker.limit}</p>
             </div>
         )
     })
@@ -34,12 +63,19 @@ export default function Budget() {
 
             <div className="budget-container">
                 <div className="budget-container-header">
-                    <div className="budget-container-header-left"><p>Monthly Overview</p>
-                    <h1>$2,500<span>/$3,200</span></h1></div>
-                    <div className="budget-container-header-right">
-                        <p>Remaining</p>
-                        <h3>$700</h3>
+                    <div className="budget-container-header-left-right">
+                        <div className="budget-container-header-left"><p>Monthly Overview</p>
+                            <h1>$2,500<span>/$3,200</span></h1></div>
+                        <div className="budget-container-header-right">
+                            <p>Remaining</p>
+                            <h3>$700</h3>
+                        </div>
                     </div>
+                    <div className="budget-progress-track">
+                        <div className="budget-progress-bar" style={{ width: `${(2500 / 3200) * 100}%` }}  >
+                        </div>
+                    </div>
+                    <p className="budget-percent">78.1% used</p>
                 </div>
                 {budgetTrackers}
             </div>
