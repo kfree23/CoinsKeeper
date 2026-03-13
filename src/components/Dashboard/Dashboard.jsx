@@ -4,6 +4,7 @@ import { transactionData } from "../../data/transactionData";
 import Chart from "./Chart"
 import "./Dashboard.css"
 import { IoIosAddCircleOutline } from "react-icons/io";
+import { NavLink } from "react-router-dom";
 
 
 export default function Dashboard() {
@@ -54,7 +55,9 @@ export default function Dashboard() {
                     <h1>Overview</h1>
                     <p>Here's whats happening with your money today.</p>
                 </div>
-                <button className="header-button"><IoIosAddCircleOutline />Add Entry</button>
+                <NavLink to="/AddEntry" className="header-button">
+                    <IoIosAddCircleOutline />Add Entry
+                </NavLink>
             </div>
 
             <div className="overview-boxes">
