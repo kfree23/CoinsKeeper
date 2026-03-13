@@ -178,6 +178,7 @@ hr {
     padding: 0 24px 24px 24px;
 }
 
+
 .card-logo {
     height: 40px;
     width: 40px;
@@ -206,12 +207,19 @@ hr {
 .card-tracking {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
+    flex: 1;        /* ← fills remaining space after logo */
     margin-top: 24px;
 }
 
 .card-tracking p {
     font-size: 0.8rem;
     color: #65758B;
+}
+
+.card-heading .card-tracking {
+    margin-top: 0;  /* ← no top margin inside heading */
+    flex: 1;        /* ← fills space next to logo */
 }
 
 .budget-limit {

@@ -16,8 +16,17 @@ export default function Goals() {
                         <div className="card-logo">
                             <Logo />
                         </div>
-                        <h3>{goal.name}</h3>
-                        <p>{goal.status}</p>
+                        <div className="card-tracking">
+                        <div className="name-status">
+                            <h3>{goal.name}</h3>
+                            <p>{goal.status}</p>
+                        </div>
+                        
+                            <div className="card-money-contribution">
+                                <p className="text-spacing">Target</p>
+                                <p className="goal-target-text">${goal.target}</p>
+                            </div>
+                        </div>
                     </div>
                     <div className="card-tracking">
                         <div className="card-money-contribution">
@@ -41,19 +50,21 @@ export default function Goals() {
                 </div>
             </div >
         )
-})
+    })
 
 
-return (
-    <main className="main-content">
-        <div className="main-header">
-            <div className="main-header-left">
-                <h1>Savings Goals</h1>
-                <p>Track progress towards your dreams</p>
+    return (
+        <main className="main-content">
+            <div className="main-header">
+                <div className="main-header-left">
+                    <h1>Savings Goals</h1>
+                    <p>Track progress towards your dreams</p>
+                </div>
+                <button className="header-button"><IoIosAddCircleOutline />Add Goal</button>
             </div>
-            <button className="header-button"><IoIosAddCircleOutline />Add Goal</button>
-        </div>
-        {goals}
-    </main>
-)
+            <div className="goals-card-container">
+                {goals}
+            </div>
+        </main>
+    )
 }

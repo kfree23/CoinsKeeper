@@ -1,0 +1,22 @@
+.goals-card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.goal-card {
+    border-radius: 20px;
+    background-color: white;
+    padding: 35px;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.08)
+}
+
+.card-money-contribution {
+    text-align: right;
+}
+
+
+.card-money-contribution .goal-target-text {
+    color: black;
+    font-weight: 700;
+}
