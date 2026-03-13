@@ -5,7 +5,7 @@ import { IoIosAddCircleOutline } from "react-icons/io";
 import { LiaMoneyBillSolid } from "react-icons/lia";
 import { FaChartPie } from "react-icons/fa";
 import { LuTarget } from "react-icons/lu";
-import { Link } from "react-router-dom"
+import { NavLink } from "react-router-dom"
 
 export default function Sidebar() {
     return (
@@ -17,11 +17,11 @@ export default function Sidebar() {
 
             <nav className="sidebar-nav">
                 <ul>
-                    <li className="navigation"><MdOutlineDashboard /><Link to="/">Dashboard</Link></li>
-                    <li className="navigation"><IoIosAddCircleOutline /><Link to="/AddEntry">Add Entry</Link></li>
-                    <li className="navigation"><LiaMoneyBillSolid /><Link to="/MonthlyBills">Monthly Bills</Link></li>
-                    <li className="navigation"><FaChartPie /><Link to="/Budget">Budget</Link></li>
-                    <li className="navigation"><LuTarget /><Link to="/Goals">Goals</Link></li>
+                    <li className="navigation"><MdOutlineDashboard /><NavLink to="/">Dashboard</NavLink></li>
+                    <li className="navigation"><IoIosAddCircleOutline /><NavLink to="/AddEntry">Add Entry</NavLink></li>
+                    <li className="navigation"><LiaMoneyBillSolid /><NavLink to="/MonthlyBills">Monthly Bills</NavLink></li>
+                    <li className="navigation"><FaChartPie /><NavLink to="/Budget">Budget</NavLink></li>
+                    <li className="navigation"><LuTarget /><NavLink to="/Goals">Goals</NavLink></li>
                 </ul>
             </nav>
         </aside>
