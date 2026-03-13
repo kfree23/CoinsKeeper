@@ -14,7 +14,7 @@ export default function Budget() {
                 <div className="budget-card">
                     <div className="card-heading">
                         <div
-                            className="card-logo"
+                            className="card-logo budget-logo"
                             style={{ backgroundColor: budgetTracker.color }}
                         >
 

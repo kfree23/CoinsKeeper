@@ -182,7 +182,6 @@ hr {
 .card-logo {
     height: 40px;
     width: 40px;
-    color: white;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -202,6 +201,7 @@ hr {
 
 .text-spacing {
     margin-bottom: 4px;
+    text-align: right;
 }
 
 .card-tracking {
