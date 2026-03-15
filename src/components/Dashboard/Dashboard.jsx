@@ -5,7 +5,7 @@ import Chart from "./Chart"
 import "./Dashboard.css"
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { NavLink } from "react-router-dom";
-import Hamburger from "../Mobile/Hamburger";
+import Hamburger from "../MobileNav/Hamburger";
 
 
 export default function Dashboard() {

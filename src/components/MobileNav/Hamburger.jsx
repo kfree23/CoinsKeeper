@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Hamburger from 'hamburger-react';
+import MobileNav from './MobileNav';
 
 export default function HamburgerComponent() {
     const [open, setOpen] = useState(false);
@@ -8,9 +9,13 @@ export default function HamburgerComponent() {
         <div>
             <Hamburger 
             size={24}
-            toggled={isOpen}
+            toggled={open}
             toggle={setOpen}
             />
+
+            {open && <div>
+                <MobileNav />
+                </div>}
         </div>
     )
 }
