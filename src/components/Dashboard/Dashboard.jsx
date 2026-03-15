@@ -5,7 +5,7 @@ import Chart from "./Chart"
 import "./Dashboard.css"
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { NavLink } from "react-router-dom";
-import Hamburger from "../MobileNav/Hamburger";
+
 
 
 export default function Dashboard() {
@@ -55,7 +55,6 @@ export default function Dashboard() {
                 <div className="main-header-left">
                     <h1>Overview</h1>
                     <p>Here's whats happening with your money today.</p>
-                    <Hamburger/>
                 </div>
                 <NavLink to="/AddEntry" className="header-button">
                     <IoIosAddCircleOutline />Add Entry

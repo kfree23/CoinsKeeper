@@ -1,7 +1,6 @@
 import Sidebar from "./components/Sidebar/Sidebar";
 import Dashboard from "./components/Dashboard/Dashboard";
 import AddEntry from "./components/AddEntry/AddEntry";
-import MobileNav from "./components/MobileNav/MobileNav";
 import MonthlyBills from "./components/MonthlyBills/MonthlyBills"
 import Budget from "./components/Budget/Budget"
 import Goals from "./components/Goals/Goals"
@@ -22,7 +21,6 @@ export default function App() {
             <Route path="/Goals" element={<Goals />} />
           </Routes>
         </div>
-        <MobileNav />
       </div>
     </BrowserRouter>
   )

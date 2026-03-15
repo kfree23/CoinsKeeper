@@ -6,6 +6,8 @@ import { LiaMoneyBillSolid } from "react-icons/lia";
 import { FaChartPie } from "react-icons/fa";
 import { LuTarget } from "react-icons/lu";
 import { NavLink } from "react-router-dom"
+import Hamburger from "../MobileNav/Hamburger";
+
 
 export default function Sidebar() {
     return (
@@ -13,6 +15,7 @@ export default function Sidebar() {
             <header className="header">
                 <GiWallet className="logo" />
                 <h1 className="title">CoinsKeeper</h1>
+                <div className="hamburger-styles"><Hamburger/></div>
             </header>
 
             <nav className="sidebar-nav">

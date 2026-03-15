@@ -73,6 +73,11 @@ nav ul li a {
     color: #5049E5;
 }
 
+.hamburger-styles {
+    display: none;
+    margin-left: auto;
+}
+
 .mobile-sidebar {
     display: none;
 }
@@ -81,6 +86,28 @@ nav ul li a {
 
 @media screen and (max-width: 480px) {
     .sidebar {
-        display: none;
+        position: fixed;     /* pins to top of screen */
+        top: 0;
+        left: 0;
+        width: 100%;         /* full width bar */
+        min-height: auto;    /* no longer full height */
+        z-index: 1000;       /* sits above all content */
+        box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .sidebar-nav {
+        display: none;       
+    }
+
+    .hamburger-styles {
+        display: block;      
+    }
+
+    .app {
+        padding-top: 70px;
+    }
+
+    .title {
+        font-size: 1.6rem;
     }
 }
