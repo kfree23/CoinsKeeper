@@ -21,3 +21,9 @@
 .goal-logo {
     color: white;
 }
+
+@media screen and (max-width: 480px) {
+    .goals-card-container {
+        grid-template-columns: 1fr;
+    }
+}
