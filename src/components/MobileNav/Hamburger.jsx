@@ -13,7 +13,8 @@ export default function HamburgerComponent() {
             toggle={setOpen}
             />
 
-            {open && <div>
+            {open && 
+            <div className='mobile-dropdown'>
                 <MobileNav />
                 </div>}
         </div>

@@ -4,17 +4,22 @@ import { IoIosAddCircleOutline } from "react-icons/io";
 import { LiaMoneyBillSolid } from "react-icons/lia";
 import { FaChartPie } from "react-icons/fa";
 import { LuTarget } from "react-icons/lu";
+import { NavLink } from "react-router-dom";
 
 export default function MobileNav() {
     return (
         <aside className="mobile-sidebar">
+            
             <nav className="mobile-sidebar-nav">
                 <ul>
-                    <li className="mobile-navigation"><MdOutlineDashboard /><a href="#dashboard">Dashboard</a></li>
-                    <li className="mobile-navigation"><IoIosAddCircleOutline /><a href="#add-entry">Add Entry</a></li>
-                    <li className="mobile-navigation"><LiaMoneyBillSolid /><a href="#bills">Monthly Bills</a></li>
-                    <li className="mobile-navigation"><FaChartPie /><a href="#budget">Budget</a></li>
-                    <li className="mobile-navigation"><LuTarget /><a href="#goals">Goals</a></li>
+                    <li className="mobile-navigation">
+                        <MdOutlineDashboard />
+                        <NavLink to="/">Dashboard</NavLink>
+                    </li>
+                    <li className="mobile-navigation"><IoIosAddCircleOutline /><NavLink to="/AddEntry">Add Entry</NavLink></li>
+                    <li className="mobile-navigation"><LiaMoneyBillSolid /><NavLink to="/Bills">Monthly Bills</NavLink></li>
+                    <li className="mobile-navigation"><FaChartPie /><NavLink to="/Budget">Budget</NavLink></li>
+                    <li className="mobile-navigation"><LuTarget /><NavLink to="/Goals">Goals</NavLink></li>
                 </ul>
             </nav>
         </aside>
