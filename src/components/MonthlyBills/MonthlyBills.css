@@ -51,11 +51,24 @@
 
 .bill-group {
     flex: 1;
+    min-width: 0;
+}
+
+.bill-group h4 {
+    white-space: nowrap;     /* ← prevents name wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis; /* ← shows ... if too long */
 }
 
 .bill-cat-day {
     display: flex;
     align-items: center;
+    gap: 8px;
+}
+
+.bill-amount {
+    white-space: nowrap;
+    margin-left: auto;
 }
 
 .bill-category {
@@ -70,4 +83,18 @@
 .bill-day {
     font-size: 0.8rem;
     color: #65758B;
+}
+
+@media screen and (max-width: 480px) {
+    .add-entry-main-billing {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .bills-grid {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
 }
