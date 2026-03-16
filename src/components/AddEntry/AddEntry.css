@@ -97,3 +97,10 @@
    color: #65758B;
    font-weight: 500;
 }
+
+@media screen and (max-width: 480px) {
+    .add-entry-main {
+        display: flex;
+        flex-direction: column;
+    }
+}

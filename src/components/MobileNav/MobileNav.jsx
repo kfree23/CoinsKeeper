@@ -17,7 +17,7 @@ export default function MobileNav() {
                         <NavLink to="/">Dashboard</NavLink>
                     </li>
                     <li className="mobile-navigation"><IoIosAddCircleOutline /><NavLink to="/AddEntry">Add Entry</NavLink></li>
-                    <li className="mobile-navigation"><LiaMoneyBillSolid /><NavLink to="/Bills">Monthly Bills</NavLink></li>
+                    <li className="mobile-navigation"><LiaMoneyBillSolid /><NavLink to="/MonthlyBills">Monthly Bills</NavLink></li>
                     <li className="mobile-navigation"><FaChartPie /><NavLink to="/Budget">Budget</NavLink></li>
                     <li className="mobile-navigation"><LuTarget /><NavLink to="/Goals">Goals</NavLink></li>
                 </ul>
