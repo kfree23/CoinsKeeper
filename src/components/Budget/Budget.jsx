@@ -1,8 +1,10 @@
 import { IoIosAddCircleOutline } from "react-icons/io";
 import budgetData from "../../data/budgetData";
 import './Budget.css'
+import Modal from '../Modal/Modal'
 
 export default function Budget() {
+    const isModalOpen = true;
 
     const budgetTrackers = budgetData.map(budgetTracker => {
         const Logo = budgetTracker.logo
@@ -79,6 +81,7 @@ export default function Budget() {
                 </div>
                 {budgetTrackers}
             </div>
+            {isModalOpen && <Modal title="Add New Budget" name="Budget Name" submitText="Add Budget"/>}
         </main>
     )
 }

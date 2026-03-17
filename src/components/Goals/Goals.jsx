@@ -1,8 +1,10 @@
 import { IoIosAddCircleOutline } from "react-icons/io";
 import goalsData from "../../data/goalsData";
 import './Goals.css'
+import Modal from "../Modal/Modal"
 
 export default function Goals() {
+    const isModalOpen = true;
 
     const goals = goalsData.map(goal => {
 
@@ -65,6 +67,8 @@ export default function Goals() {
             <div className="goals-card-container">
                 {goals}
             </div>
+
+            {isModalOpen && <Modal title="Add New Goal" name="Goal name" submitText="Add Goal"/>}
         </main>
     )
 }
