@@ -1,18 +1,82 @@
-# React + Vite
+# 💰 CoinsKeeper
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal expense tracker built with React to help you manage your money, track spending habits, and reach your financial goals.
 
-Currently, two official plugins are available:
+## 🚧 Project Status: In Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This is a learning project built from scratch to deepen my understanding of React. I'm building in public and documenting my progress as I go.
 
-## React Compiler
+**Currently working on:** Wiring up form functionality and connecting components with props.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## ✨ Features (Planned)
 
-Note: This will impact Vite dev & build performances.
+- **Dashboard** — Overview of balances, recent transactions, and spending trends
+- **Add Entry** — Log income and expenses with category, date, and payment method
+- **Monthly Bills** — Track recurring payments and due dates
+- **Budget** — Set spending limits by category and monitor progress
+- **Goals** — Save toward financial goals and track contributions
+- **Charts** — Visualize spending patterns with Recharts
 
-## Expanding the ESLint configuration
+## 🛠️ Built With
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React** (Hooks: useState, useEffect)
+- **React Router** — Client-side routing
+- **Recharts** — Data visualization
+- **Vite** — Build tool and dev server
+- **CSS** — Grid, Flexbox, custom styling
+
+## 📁 Project Structure
+
+```
+src/
+├── components/
+│   ├── Dashboard/
+│   ├── AddEntry/
+│   ├── MonthlyBills/
+│   ├── Budget/
+│   ├── Goals/
+│   └── Sidebar/
+├── data/
+│   └── (sample data files)
+├── App.jsx
+└── index.css
+```
+
+## 🎯 What I'm Learning
+
+- **React state management** — useState for local and lifted state
+- **Controlled components** — Forms with value + onChange pattern
+- **Props and data flow** — Passing state down, setters for updates
+- **Derived data** — Calculating values instead of storing redundant state
+- **Component architecture** — Where state lives and why
+  
+
+## 📝 Development Log
+
+### Phase 1: UI First ✅
+- Built static UI for all pages
+- Implemented responsive layouts with CSS Grid/Flexbox
+- Created reusable styling patterns
+
+### Phase 2: Functionality (In Progress)
+- [x] Set up global state in App.jsx
+- [x] Wired up AddEntry form with controlled inputs
+- [x] Connected form submission to transactions state
+- [x] Passed transactions to Dashboard via props
+- [ ] Display real transaction data on Dashboard
+- [ ] Wire up Bills, Budget, Goals pages
+- [ ] Connect charts to real data
+
+### Phase 3: Polish (Upcoming)
+- [ ] Form validation
+- [ ] Local storage persistence
+- [ ] Component extraction and cleanup
+- [ ] Responsive refinements
+
+## 🤝 Acknowledgments
+
+Building this with guidance from Claude as my senior React mentor. Learning by doing, one component at a time.
+
+---
+
+*This project is part of my journey to become a frontend developer. Follow along as I build and learn!*
