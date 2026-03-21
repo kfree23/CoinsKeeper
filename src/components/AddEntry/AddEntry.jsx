@@ -3,9 +3,14 @@ import './AddEntry.css';
 import { GiWallet } from "react-icons/gi";
 import recentEntryData from "../../data/recentEntryData"
 
-export default function AddEntry() {
+export default function AddEntry({ setTransactions }) {
 
     const [entry, setEntry] = React.useState("expense");
+    const [ amount, setAmount ] = React.useState('');
+
+    function displayAmount(event) {
+        setAmount(event.target.value)
+    }
 
 const recentEntries = recentEntryData.map((entry, index) => {
     return (
@@ -59,7 +64,14 @@ const recentEntries = recentEntryData.map((entry, index) => {
                         <div className='form-group-container'>
                             <div className='form-field'>
                                 <label htmlFor='amount'>Amount</label>
-                                <input type='number' id='amount' name='amount' placeholder='$0.00' />
+                                <input 
+                                    type='number' 
+                                    id='amount' 
+                                    name='amount' 
+                                    placeholder='$0.00'
+                                    value={amount}
+                                    onChange={displayAmount}
+                                    />
                             </div>
 
                             <div className='form-field'>

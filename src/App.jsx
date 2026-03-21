@@ -22,7 +22,7 @@ export default function App() {
           <Sidebar />
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/AddEntry" element={<AddEntry />} />
+            <Route path="/AddEntry" element={<AddEntry setTransactions={setTransactions} />} />
             <Route path="/MonthlyBills" element={<MonthlyBills />} />
             <Route path="/Budget" element={<Budget />} />
             <Route path="/Goals" element={<Goals />} />
