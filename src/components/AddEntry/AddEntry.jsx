@@ -13,7 +13,9 @@ export default function AddEntry({ setTransactions }) {
     const [date, setDate] = React.useState(new Date().toISOString().split("T")[0]);
     const [paymentMethod, setPaymentMethod] = React.useState('');
 
-    function handleSubmit() {
+    function handleSubmit(event) {
+        event.preventDefault();
+
         setTransactions(prev => [
             ...prev,
             {
