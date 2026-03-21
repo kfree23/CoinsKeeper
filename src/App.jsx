@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Sidebar from "./components/Sidebar/Sidebar";
 import Dashboard from "./components/Dashboard/Dashboard";
 import AddEntry from "./components/AddEntry/AddEntry";
@@ -8,6 +9,12 @@ import './index.css';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 export default function App() {
+
+  const [ transactions, setTransactions ] = useState([]);
+  const [ bills, setBills ] = useState([]);
+  const [ budgets, setBudgets ] = useState([]);
+  const [ goals, setGoals ] = useState([]);
+
   return (
     <BrowserRouter>
       <div>
