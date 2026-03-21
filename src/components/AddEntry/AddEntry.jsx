@@ -6,30 +6,31 @@ import recentEntryData from "../../data/recentEntryData"
 export default function AddEntry({ setTransactions }) {
 
     const [entry, setEntry] = React.useState("expense");
-    const [ amount, setAmount ] = React.useState('');
+    const [amount, setAmount] = React.useState('');
+    const [category, setCategory] = React.useState('');
+    const [description, setDescription] = React.useState('');
+    const [date, setDate] = React.useState(new Date().toISOString().split("T")[0]);
+    const [paymentMethod, setPaymentMethod] = React.useState('');
 
-    function displayAmount(event) {
-        setAmount(event.target.value)
-    }
 
-const recentEntries = recentEntryData.map((entry, index) => {
-    return (
-        <React.Fragment key={entry.id}>
-            <div className='transaction-styles'>
-                <p className="transaction-name">{entry.name}</p>
-                <p className="transaction-amount"
-                    style={{color: entry.type === "income" ? "#009966" : "#E63757"}}>
-                    {entry.type === "income" ? "+" : "-"}
-                    {new Intl.NumberFormat('en-US', { 
-                        style: 'currency', 
-                        currency: 'USD'
-                    }).format(Math.abs(entry.amount))}
-                </p>
-            </div>
-            {index < recentEntryData.length - 1 && <hr />}
-        </React.Fragment>
-    )
-})
+    const recentEntries = recentEntryData.map((entry, index) => {
+        return (
+            <React.Fragment key={entry.id}>
+                <div className='transaction-styles'>
+                    <p className="transaction-name">{entry.name}</p>
+                    <p className="transaction-amount"
+                        style={{ color: entry.type === "income" ? "#009966" : "#E63757" }}>
+                        {entry.type === "income" ? "+" : "-"}
+                        {new Intl.NumberFormat('en-US', {
+                            style: 'currency',
+                            currency: 'USD'
+                        }).format(Math.abs(entry.amount))}
+                    </p>
+                </div>
+                {index < recentEntryData.length - 1 && <hr />}
+            </React.Fragment>
+        )
+    })
 
     return (
 
@@ -64,20 +65,24 @@ const recentEntries = recentEntryData.map((entry, index) => {
                         <div className='form-group-container'>
                             <div className='form-field'>
                                 <label htmlFor='amount'>Amount</label>
-                                <input 
-                                    type='number' 
-                                    id='amount' 
-                                    name='amount' 
+                                <input
+                                    type='number'
+                                    id='amount'
+                                    name='amount'
                                     placeholder='$0.00'
                                     value={amount}
-                                    onChange={displayAmount}
-                                    />
+                                    onChange={(event) => setAmount(event.target.value)}
+                                />
                             </div>
 
                             <div className='form-field'>
                                 <label htmlFor='category'>Category</label>
-                                <select id='category' name='category'
-                                    defaultValue="">
+                                <select 
+                                id='category' 
+                                name='category'
+                                value={category}
+                                onChange={(event) => setCategory(event.target.value)}
+                                >
                                     <option value="" disabled >Select Category</option>
                                     <option value='food'>Food and Dining</option>
                                     <option value='transportation'>Transportation</option>
@@ -102,6 +107,8 @@ const recentEntries = recentEntryData.map((entry, index) => {
                                     name='description'
                                     className='description-input'
                                     placeholder='e.g. Weekly Groceries, Monthly Rent...'
+                                    value={description}
+                                    onChange={(event) => setDescription(event.target.value)}
                                 />
                             </div>
 
@@ -111,18 +118,27 @@ const recentEntries = recentEntryData.map((entry, index) => {
 
                             <div className='form-field'>
                                 <label htmlFor='date'>Date</label>
-                                <input type='date' id='date' name='date'
-                                    defaultValue={new Date().toISOString().split("T")[0]} />
+                                <input 
+                                    type='date' 
+                                    id='date' 
+                                    name='date'
+                                    value={date} 
+                                    onChange={(event) => setDate(event.target.value)}
+                                    />
                             </div>
 
                             <div className='form-field'>
                                 <label htmlFor='payment-method'>Payment Method</label>
-                                <select id='payment' name='payment'
-                                    defaultValue="">
-                                    <option>Debit Card</option>
-                                    <option>Credit Card</option>
-                                    <option>Cash</option>
-                                    <option>Bank Transfer</option>
+                                <select 
+                                id='payment' 
+                                name='payment'
+                                value={paymentMethod}
+                                onChange={(event) => setPaymentMethod(event.target.value)}
+                                >
+                                    <option value="debit">Debit Card</option>
+                                    <option value="credit">Credit Card</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="bank">Bank Transfer</option>
                                 </select>
                             </div>
 
