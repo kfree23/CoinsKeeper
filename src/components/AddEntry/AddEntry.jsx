@@ -2,7 +2,6 @@ import React from 'react';
 import './AddEntry.css';
 import { GiWallet } from "react-icons/gi";
 import recentEntryData from "../../data/recentEntryData"
-import { type } from 'express/lib/response';
 
 export default function AddEntry({ setTransactions }) {
 
@@ -15,6 +14,7 @@ export default function AddEntry({ setTransactions }) {
 
     function handleSubmit(event) {
         event.preventDefault();
+        console.log("Submitted!", { entry, amount, category, description, paymentMethod, date });
 
         setTransactions(prev => [
             ...prev,
@@ -28,6 +28,13 @@ export default function AddEntry({ setTransactions }) {
                 date: date
             }
         ])
+
+        setAmount('');
+        setCategory('');
+        setDescription('');
+        setDate(new Date().toISOString().split("T")[0])
+        setPaymentMethod('')
+        setEntry('expense')
     }
 
 
@@ -68,7 +75,7 @@ export default function AddEntry({ setTransactions }) {
                         <p>Enter the details of your transaction below.</p>
                     </div>
 
-                    <form className='entry-form'>
+                    <form className='entry-form' onSubmit={handleSubmit}>
 
                         <div className='form-buttons'>
                             <button type='button' className={entry === "expense" ? "shared-styles-btn active-expense" : "shared-styles-btn inactive"}
