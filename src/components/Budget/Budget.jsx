@@ -1,7 +1,7 @@
 import { IoIosAddCircleOutline } from "react-icons/io";
 import budgetData from "../../data/budgetData";
 import './Budget.css'
-import Modal from '../Modal/Modal'
+// import Modal from '../Modal/Modal'
 
 export default function Budget() {
     const isModalOpen = true;
@@ -54,7 +54,7 @@ export default function Budget() {
     return (
         <main className="main-content">
             <div className="main-header">
-                <div className="main-header-Left">
+                <div className="main-header-left">
                     <h1>Budget</h1>
                     <p>Keep your spending in check this month.</p>
                 </div>
@@ -81,7 +81,7 @@ export default function Budget() {
                 </div>
                 {budgetTrackers}
             </div>
-            {isModalOpen && <Modal title="Add New Budget" name="Budget Name" submitText="Add Budget"/>}
+            {/* {isModalOpen && <Modal title="Add New Budget" name="Budget Name" submitText="Add Budget"/>} */}
         </main>
     )
 }

@@ -1,7 +1,7 @@
 import { IoIosAddCircleOutline } from "react-icons/io";
 import goalsData from "../../data/goalsData";
 import './Goals.css'
-import Modal from "../Modal/Modal"
+// import Modal from "../Modal/Modal"
 
 export default function Goals() {
     const isModalOpen = true;
@@ -60,7 +60,7 @@ export default function Goals() {
             <div className="main-header">
                 <div className="main-header-left">
                     <h1>Savings Goals</h1>
-                    <p>Track progress towards your dreams</p>
+                    <p>Track progress towards your dreams.</p>
                 </div>
                 <button className="header-button"><IoIosAddCircleOutline />Add Goal</button>
             </div>
@@ -68,7 +68,7 @@ export default function Goals() {
                 {goals}
             </div>
 
-            {isModalOpen && <Modal title="Add New Goal" name="Goal name" submitText="Add Goal"/>}
+            {/* {isModalOpen && <Modal title="Add New Goal" name="Goal name" submitText="Add Goal"/>} */}
         </main>
     )
 }

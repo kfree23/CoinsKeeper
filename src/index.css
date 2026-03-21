@@ -27,6 +27,12 @@ body {
     justify-content: space-between;
 }
 
+.main-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
 .main-header p {
     color: #65758B;
     margin-top: 4px;
@@ -288,5 +294,9 @@ hr {
 
     .monthly-total p {
         font-size: 0.65rem;
+    }
+
+    .form-group-container {
+        grid-template-columns: 1fr;
     }
 }
