@@ -2,6 +2,7 @@ import React from 'react';
 import './AddEntry.css';
 import { GiWallet } from "react-icons/gi";
 import recentEntryData from "../../data/recentEntryData"
+import { type } from 'express/lib/response';
 
 export default function AddEntry({ setTransactions }) {
 
@@ -11,6 +12,21 @@ export default function AddEntry({ setTransactions }) {
     const [description, setDescription] = React.useState('');
     const [date, setDate] = React.useState(new Date().toISOString().split("T")[0]);
     const [paymentMethod, setPaymentMethod] = React.useState('');
+
+    function handleSubmit() {
+        setTransactions(prev => [
+            ...prev,
+            {
+                id: Date.now(),
+                type: entry,
+                amount: amount,
+                category: category,
+                description: description,
+                paymentMethod: paymentMethod,
+                date: date
+            }
+        ])
+    }
 
 
     const recentEntries = recentEntryData.map((entry, index) => {
