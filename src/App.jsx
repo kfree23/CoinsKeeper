@@ -21,7 +21,7 @@ export default function App() {
         <div className="app">
           <Sidebar />
           <Routes>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/" element={<Dashboard transactions={transactions} />} />
             <Route path="/AddEntry" element={<AddEntry setTransactions={setTransactions} />} />
             <Route path="/MonthlyBills" element={<MonthlyBills />} />
             <Route path="/Budget" element={<Budget />} />

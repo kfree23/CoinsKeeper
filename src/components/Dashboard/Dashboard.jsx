@@ -30,7 +30,7 @@ export default function Dashboard() {
         )
     })
 
-    const transactions = transactionData.map((transaction, index) => {
+    const transactionElement = transactionData.map((transaction, index) => {
         return (
             <React.Fragment key={transaction.id}>
                 <div className="transaction-styles">
@@ -73,7 +73,7 @@ export default function Dashboard() {
                         <p>View all</p>
                     </div>
                     <hr></hr>
-                    {transactions}
+                    {transactionElement}
                 </div>
             </div>
         </main>
