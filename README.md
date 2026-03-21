@@ -73,9 +73,6 @@ src/
 - [ ] Component extraction and cleanup
 - [ ] Responsive refinements
 
-## 🤝 Acknowledgments
-
-Building this with guidance from Claude as my senior React mentor. Learning by doing, one component at a time.
 
 ---
 
