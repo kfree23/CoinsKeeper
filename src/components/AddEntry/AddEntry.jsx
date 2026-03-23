@@ -1,9 +1,9 @@
 import React from 'react';
 import './AddEntry.css';
 import { GiWallet } from "react-icons/gi";
-import recentEntryData from "../../data/recentEntryData"
+// import recentEntryData from "../../data/recentEntryData"
 
-export default function AddEntry({ setTransactions }) {
+export default function AddEntry({ transactions, setTransactions }) {
 
     const [entry, setEntry] = React.useState("expense");
     const [amount, setAmount] = React.useState('');
@@ -38,21 +38,28 @@ export default function AddEntry({ setTransactions }) {
     }
 
 
-    const recentEntries = recentEntryData.map((entry, index) => {
+    function capitalizeLetters(str) {
+        return str
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ')
+    }
+
+    const recentEntries = transactions.slice(-5).reverse().map((transaction, index) => {
         return (
-            <React.Fragment key={entry.id}>
+            <React.Fragment key={transaction.id}>
                 <div className='transaction-styles'>
-                    <p className="transaction-name">{entry.name}</p>
+                    <p className="transaction-name">{capitalizeLetters(transaction.description)}</p>
                     <p className="transaction-amount"
-                        style={{ color: entry.type === "income" ? "#009966" : "#E63757" }}>
-                        {entry.type === "income" ? "+" : "-"}
+                        style={{ color: transaction.type === "income" ? "#009966" : "#E63757" }}>
+                        {transaction.type === "income" ? "+" : "-"}
                         {new Intl.NumberFormat('en-US', {
                             style: 'currency',
                             currency: 'USD'
-                        }).format(Math.abs(entry.amount))}
+                        }).format(Math.abs(transaction.amount))}
                     </p>
                 </div>
-                {index < recentEntryData.length - 1 && <hr />}
+                {index < transactions.length - 1 && <hr />}
             </React.Fragment>
         )
     })
@@ -102,11 +109,11 @@ export default function AddEntry({ setTransactions }) {
 
                             <div className='form-field'>
                                 <label htmlFor='category'>Category</label>
-                                <select 
-                                id='category' 
-                                name='category'
-                                value={category}
-                                onChange={(event) => setCategory(event.target.value)}
+                                <select
+                                    id='category'
+                                    name='category'
+                                    value={category}
+                                    onChange={(event) => setCategory(event.target.value)}
                                 >
                                     <option value="" disabled >Select Category</option>
                                     <option value='food'>Food and Dining</option>
@@ -143,22 +150,22 @@ export default function AddEntry({ setTransactions }) {
 
                             <div className='form-field'>
                                 <label htmlFor='date'>Date</label>
-                                <input 
-                                    type='date' 
-                                    id='date' 
+                                <input
+                                    type='date'
+                                    id='date'
                                     name='date'
-                                    value={date} 
+                                    value={date}
                                     onChange={(event) => setDate(event.target.value)}
-                                    />
+                                />
                             </div>
 
                             <div className='form-field'>
                                 <label htmlFor='payment-method'>Payment Method</label>
-                                <select 
-                                id='payment' 
-                                name='payment'
-                                value={paymentMethod}
-                                onChange={(event) => setPaymentMethod(event.target.value)}
+                                <select
+                                    id='payment'
+                                    name='payment'
+                                    value={paymentMethod}
+                                    onChange={(event) => setPaymentMethod(event.target.value)}
                                 >
                                     <option value="debit">Debit Card</option>
                                     <option value="credit">Credit Card</option>
@@ -187,9 +194,10 @@ export default function AddEntry({ setTransactions }) {
                     </div>
 
 
+                    
                     <div className='recent-entries'>
                         <h3>Recent Entries</h3>
-                        {recentEntries}
+                        {transactions.length > 0 ? recentEntries : <p className='empty-message'>No entries yet</p>}
                         <p>View Full History</p>
                     </div>
                 </div>

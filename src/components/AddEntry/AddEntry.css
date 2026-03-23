@@ -86,16 +86,33 @@
 }
 
 .recent-entries {
+    display: flex;
+    flex-direction: column;
     background-color: white;
     border-radius: 20px;
     padding: 24px;
     border: 1px solid #E2E8F0;
+    min-height: 300px;
 }
 
 .recent-entries p {
    text-align: center;
    color: #65758B;
    font-weight: 500;
+}
+
+.recent-entries .empty-message {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.recent-entries p:last-child {
+    margin-top: auto;
 }
 
 @media screen and (max-width: 480px) {

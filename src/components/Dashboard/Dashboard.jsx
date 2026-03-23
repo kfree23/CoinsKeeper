@@ -21,7 +21,7 @@ export default function Dashboard({ transactions }) {
         other: "📦"
     };
 
-    function capitalizeWords(str) {
+    function capitalizeLetters(str) {
         return str
             .split(' ')
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -54,8 +54,8 @@ export default function Dashboard({ transactions }) {
                 <div className="transaction-styles">
                     <p className="emoji">{categoryEmojis[transaction.category]}</p>
                     <div className="transaction-container">
-                        <p className="transaction-name">{capitalizeWords(transaction.description)}</p>
-                        <p className="transaction-category">{capitalizeWords(transaction.category)}</p>
+                        <p className="transaction-name">{capitalizeLetters(transaction.description)}</p>
+                        <p className="transaction-category">{capitalizeLetters(transaction.category)}</p>
                     </div>
                     <div className="transaction-amount-date">
                         <p className="transaction-amount"
