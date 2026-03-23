@@ -8,7 +8,18 @@ import { NavLink } from "react-router-dom";
 
 
 
-export default function Dashboard() {
+export default function Dashboard({ transactions }) {
+
+    const categoryEmojis = {
+        food: "🍔",
+        transportation: "🚗",
+        housing: "🏠",
+        entertainment: "🎬",
+        shopping: "🛍️",
+        utilities: "💡",
+        income: "💰",
+        other: "📦"
+    };
 
     const overviewData = sampleData.map(data => {
         const Logo = data.logo;
@@ -30,21 +41,26 @@ export default function Dashboard() {
         )
     })
 
-    const transactionElement = transactionData.map((transaction, index) => {
+    const transactionElement = transactions.map((transaction, index) => {
         return (
             <React.Fragment key={transaction.id}>
                 <div className="transaction-styles">
-                    <p className="emoji">{transaction.emoji}</p>
+                    <p className="emoji">{categoryEmojis[transaction.category]}</p>
                     <div className="transaction-container">
-                        <p className="transaction-name">{transaction.name}</p>
+                        <p className="transaction-name">{transaction.description}</p>
                         <p className="transaction-category">{transaction.category}</p>
                     </div>
                     <div className="transaction-amount-date">
-                        <p className="transaction-amount">{transaction.amount}</p>
+                        <p className="transaction-amount">{transaction.type === "income" ? "+" : "-"}
+                {new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD'
+                }).format(Math.abs(transaction.amount))}</p>
                         <p className="transaction-date">{transaction.date}</p>
                     </div>
                 </div>
-                {index < transactionData.length - 1 && <hr />}
+                {index < transactions.length - 1 && <hr />}
+                
             </React.Fragment>
         )
     })
