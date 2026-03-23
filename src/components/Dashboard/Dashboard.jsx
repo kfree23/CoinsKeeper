@@ -21,6 +21,13 @@ export default function Dashboard({ transactions }) {
         other: "📦"
     };
 
+    function capitalizeWords(str) {
+        return str
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
+
     const overviewData = sampleData.map(data => {
         const Logo = data.logo;
         const TrendIcon = data.trendIcon;
@@ -41,26 +48,28 @@ export default function Dashboard({ transactions }) {
         )
     })
 
-    const transactionElement = transactions.map((transaction, index) => {
+    const transactionElement = transactions.slice(-5).reverse().map((transaction, index) => {
         return (
             <React.Fragment key={transaction.id}>
                 <div className="transaction-styles">
                     <p className="emoji">{categoryEmojis[transaction.category]}</p>
                     <div className="transaction-container">
-                        <p className="transaction-name">{transaction.description}</p>
-                        <p className="transaction-category">{transaction.category}</p>
+                        <p className="transaction-name">{capitalizeWords(transaction.description)}</p>
+                        <p className="transaction-category">{capitalizeWords(transaction.category)}</p>
                     </div>
                     <div className="transaction-amount-date">
-                        <p className="transaction-amount">{transaction.type === "income" ? "+" : "-"}
-                {new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: 'USD'
-                }).format(Math.abs(transaction.amount))}</p>
+                        <p className="transaction-amount"
+                            style={{ color: transaction.type === "income" ? "#009966" : "#E63757" }}
+                        >{transaction.type === "income" ? "+" : "-"}
+                            {new Intl.NumberFormat('en-US', {
+                                style: 'currency',
+                                currency: 'USD'
+                            }).format(Math.abs(transaction.amount))}</p>
                         <p className="transaction-date">{transaction.date}</p>
                     </div>
                 </div>
                 {index < transactions.length - 1 && <hr />}
-                
+
             </React.Fragment>
         )
     })
