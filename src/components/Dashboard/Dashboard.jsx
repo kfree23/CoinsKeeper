@@ -28,6 +28,12 @@ export default function Dashboard({ transactions }) {
             .join(' ');
     }
 
+    const incomeTransactions = transactions.filter(transaction => transaction.type === "income");
+    const expenseTransactions = transactions.filter(transaction => transaction.type === "expense");
+    const totalIncome = incomeTransactions.reduce((sum, transaction) =>  sum + Number(transaction.amount), 0);
+    const totalExpense = expenseTransactions.reduce((sum, transaction) => sum + Number(transaction.amount), 0);
+    const totalBalance = totalIncome - totalExpense;
+
     const overviewData = sampleData.map(data => {
         const Logo = data.logo;
         const TrendIcon = data.trendIcon;
@@ -42,7 +48,7 @@ export default function Dashboard({ transactions }) {
                 </div>
                 <div className="text-container">
                     <p className="data-text">{data.text}</p>
-                    <h1>{data.balance}</h1>
+                    <h1>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(data.id === 1 ? totalBalance : data.id === 2 ? totalExpense : 0)}</h1>
                 </div>
             </div>
         )
