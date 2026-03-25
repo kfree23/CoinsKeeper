@@ -27,12 +27,21 @@ export default function Dashboard({ transactions }) {
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
             .join(' ');
     }
+    const now = new Date();
+    const currentMonth = now.getMonth();
+    const currentYear = now.getFullYear();
 
+    // Calculations
     const incomeTransactions = transactions.filter(transaction => transaction.type === "income");
     const expenseTransactions = transactions.filter(transaction => transaction.type === "expense");
     const totalIncome = incomeTransactions.reduce((sum, transaction) =>  sum + Number(transaction.amount), 0);
     const totalExpense = expenseTransactions.reduce((sum, transaction) => sum + Number(transaction.amount), 0);
     const totalBalance = totalIncome - totalExpense;
+    const monthlyExpenses = transactions.filter(transaction => {
+        const transactionDate = new Date(transaction.date);
+        return transaction.type === "expense" && currentMonth === transactionDate.getMonth() && currentYear === transactionDate.getFullYear()
+    })
+    const monthlySpending = monthlyExpenses.reduce((sum, transaction) => sum + Number(transaction.amount), 0);
 
     const overviewData = sampleData.map(data => {
         const Logo = data.logo;
@@ -48,7 +57,7 @@ export default function Dashboard({ transactions }) {
                 </div>
                 <div className="text-container">
                     <p className="data-text">{data.text}</p>
-                    <h1>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(data.id === 1 ? totalBalance : data.id === 2 ? totalExpense : 0)}</h1>
+                    <h1>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(data.id === 1 ? totalBalance : data.id === 2 ? monthlySpending : 0)}</h1>
                 </div>
             </div>
         )
